@@ -3,33 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Résultat de l'analyse</title>
+    <title>Résultat du Diagnostic</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}"
     />
   </head>
   <body>
-    <div class="container">
-      <h1>Résultat de l'Analyse</h1>
+    <div class="container result-container">
+      <h1>Rapport d'analyse</h1>
 
-      <div class="result-card">
-        <img src="{{ image_url }}" alt="Feuille analysée" />
+      <div class="result-layout">
+        <!-- Colonne Image -->
+        <div class="image-column">
+          <img
+            src="{{ image_url }}"
+            alt="Feuille analysée"
+            class="result-image"
+          />
+        </div>
 
-        <div class="result-info">
-          <h2>Diagnostic :</h2>
-          <p class="diagnosis">{{ prediction }}</p>
+        <!-- Colonne Résultats -->
+        <div class="info-column">
+          {% set pct = ([confidence | float, 100] | min) %}
+          <div
+            class="diagnosis-box {% if prediction == 'healthy' %}box-healthy{% else %}box-disease{% endif %}"
+          >
+            <span class="label">Diagnostic</span>
+            <h2>{{ prediction.replace('_', ' ') }}</h2>
 
-          <h3>Confiance du modèle :</h3>
-          {% if confidence > 70 %}
-          <p class="confidence high">✅ {{ confidence }} %</p>
-          {% else %}
-          <p class="confidence low">⚠️ {{ confidence }} % (Le modèle hésite)</p>
-          {% endif %}
+            <div class="confidence-bar">
+              <div class="confidence-fill" style="width: {{ pct }}%;"></div>
+            </div>
+            <p class="confidence-text">Confiance : {{ "%.1f"|format(pct) }}%</p>
+          </div>
+
+          <div class="education-box">
+            <h3>Description</h3>
+            <p>{{ info.description }}</p>
+
+            <h3>Symptômes clés</h3>
+            <p>{{ info.symptoms }}</p>
+
+            <h3>Traitement recommandé</h3>
+            <p>{{ info.treatment }}</p>
+          </div>
         </div>
       </div>
 
-      <a href="/" class="btn back-btn">← Analyser une autre image</a>
+      <a href="/" class="btn-secondary">← Analyser une autre image</a>
     </div>
   </body>
 </html>

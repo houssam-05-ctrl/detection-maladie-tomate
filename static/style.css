@@ -1,0 +1,391 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+  /* Palette ancrée dans le sujet : terre, feuille, tomate */
+  --soil: #2a2017;
+  --leaf-deep: #1f3321;
+  --leaf: #3d6b40;
+  --leaf-light: #8fb896;
+  --tomato: #c43e1f;
+  --tomato-light: #e2694a;
+  --paper: #f4f6ef;
+  --paper-card: #fffffe;
+  --ink: #23281f;
+  --ink-soft: #5b6356;
+  --line: #dde3d4;
+  --shadow: 0 8px 24px rgba(31, 51, 33, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "IBM Plex Sans", sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  background: var(--leaf-deep);
+  color: var(--paper);
+  padding: 72px 20px 100px;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+.hero-content {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-style: italic;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--leaf-light);
+}
+
+.hero .subtitle {
+  font-size: 1rem;
+  margin-top: 12px;
+  color: #c9d8c9;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- CONTAINER --- */
+.container {
+  max-width: 980px;
+  margin: -56px auto 40px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* --- UPLOAD SECTION --- */
+.upload-section {
+  background: var(--paper-card);
+  padding: 44px;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  margin-bottom: 40px;
+  border-top: 4px solid var(--tomato);
+}
+
+.upload-section h2 {
+  margin-bottom: 25px;
+  color: var(--leaf-deep);
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.file-drop-area {
+  width: 100%;
+  border: 2px dashed var(--leaf-light);
+  border-radius: 6px;
+  padding: 44px 20px;
+  background-color: var(--paper);
+  position: relative;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.file-drop-area:hover {
+  border-color: var(--leaf);
+}
+
+/* Etat actif pendant le glisser-déposer (ajouté via JS) */
+.file-drop-area.is-dragover {
+  border-color: var(--tomato);
+  background-color: #fbeee9;
+}
+
+.file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.fake-btn {
+  background-color: var(--leaf-deep);
+  color: var(--paper);
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 10px;
+  pointer-events: none;
+}
+
+.file-msg {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.btn-primary {
+  background: var(--tomato);
+  color: var(--paper);
+  border: none;
+  padding: 15px 36px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+  width: 100%;
+  max-width: 300px;
+}
+
+.btn-primary:hover {
+  background: var(--tomato-light);
+  transform: translateY(-2px);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+/* --- EDUCATION SECTION --- */
+.education-section {
+  background: var(--paper-card);
+  padding: 44px;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+
+.education-section h2 {
+  text-align: center;
+  color: var(--leaf-deep);
+  margin-bottom: 10px;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--ink-soft);
+  margin-bottom: 30px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.disease-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--tomato);
+  border-radius: 4px;
+  padding: 24px;
+}
+
+.healthy-card {
+  border-left: 4px solid var(--leaf);
+}
+
+.card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.disease-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.disease-card p {
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+}
+
+/* --- RESULT PAGE --- */
+.result-container {
+  margin-top: 50px;
+}
+
+.result-container h1 {
+  color: var(--leaf-deep);
+  margin-bottom: 24px;
+}
+
+.result-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  background: var(--paper-card);
+  padding: 30px;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+}
+
+.image-column {
+  flex: 1 1 300px;
+}
+
+.result-image {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.info-column {
+  flex: 1 1 400px;
+}
+
+.diagnosis-box {
+  padding: 22px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  color: var(--paper);
+  text-align: center;
+}
+
+.box-disease {
+  background: var(--tomato);
+}
+
+.box-healthy {
+  background: var(--leaf);
+}
+
+.diagnosis-box .label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.diagnosis-box h2 {
+  font-size: 1.9rem;
+  margin: 5px 0 15px;
+  text-transform: capitalize;
+  font-style: italic;
+}
+
+.confidence-bar {
+  background: rgba(255, 255, 255, 0.3);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.confidence-fill {
+  background: #fff;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease-in-out;
+}
+
+.confidence-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.education-box {
+  background: var(--paper);
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.education-box h3 {
+  color: var(--leaf-deep);
+  font-size: 1rem;
+  margin-top: 16px;
+  margin-bottom: 5px;
+}
+
+.education-box h3:first-child {
+  margin-top: 0;
+}
+
+.education-box p {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.btn-secondary {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--leaf-deep);
+  text-decoration: none;
+  padding: 10px 0;
+  font-weight: 600;
+  border-bottom: 2px solid var(--leaf-deep);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  color: var(--tomato);
+  border-color: var(--tomato);
+}
+
+footer {
+  text-align: center;
+  padding: 24px 20px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confidence-fill,
+  .btn-primary {
+    transition: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    padding: 56px 20px 80px;
+  }
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+  .container {
+    margin-top: -36px;
+  }
+  .upload-section,
+  .education-section {
+    padding: 26px;
+  }
+}

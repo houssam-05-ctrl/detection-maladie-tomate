@@ -3,38 +3,155 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Détection Maladies - Tomate</title>
+    <title>AgriScan - Détection Maladies Tomate</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}"
     />
   </head>
   <body>
-    <div class="container">
-      <h1>🌿 Détection des Maladies de la Tomate</h1>
-      <p class="subtitle">
-        Propulsé par l'Intelligence Artificielle (MobileNetV2)
+    <header class="hero">
+      <div class="hero-content">
+        <h1>AgriScan</h1>
+        <p>L'intelligence artificielle au service de votre potager.</p>
+        <p class="subtitle">
+          Diagnostiquez les maladies de vos plants de tomates en un clic grâce
+          au Deep Learning.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="upload-section">
+        <h2>Analyser une feuille</h2>
+        <form
+          action="/"
+          method="POST"
+          enctype="multipart/form-data"
+          class="upload-form"
+        >
+          <div class="file-drop-area" id="dropArea">
+            <span class="fake-btn">Choisir une photo</span>
+            <span class="file-msg" id="fileMsg"
+              >ou glissez-déposez votre image ici</span
+            >
+            <input
+              class="file-input"
+              id="fileInput"
+              type="file"
+              name="file"
+              accept="image/*"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary">
+            Lancer le diagnostic
+          </button>
+        </form>
+      </section>
+
+      <section class="education-section">
+        <h2>Encyclopédie des maladies</h2>
+        <p class="section-desc">
+          Apprenez à reconnaître les symptômes pour mieux protéger vos cultures.
+        </p>
+
+        <div class="cards-grid">
+          <!-- Carte Early Blight -->
+          <div class="disease-card">
+            <div class="card-icon">🍂</div>
+            <h3>Early Blight (Alternariose)</h3>
+            <p>
+              <strong>Symptômes :</strong> taches brunes avec des anneaux
+              concentriques (forme de cible).
+            </p>
+            <p>
+              <strong>Action :</strong> retirer les feuilles atteintes et
+              appliquer un fongicide.
+            </p>
+          </div>
+
+          <!-- Carte Late Blight -->
+          <div class="disease-card">
+            <div class="card-icon">💧</div>
+            <h3>Late Blight (Mildiou)</h3>
+            <p>
+              <strong>Symptômes :</strong> grandes taches noires et humides,
+              duvet blanc sous la feuille.
+            </p>
+            <p>
+              <strong>Action :</strong> très contagieux, isoler la plante
+              immédiatement.
+            </p>
+          </div>
+
+          <!-- Carte Healthy -->
+          <div class="disease-card healthy-card">
+            <div class="card-icon">🌱</div>
+            <h3>Feuille saine</h3>
+            <p>
+              <strong>Symptômes :</strong> couleur verte uniforme, pas de
+              taches.
+            </p>
+            <p>
+              <strong>Action :</strong> continuer l'arrosage régulier et
+              l'entretien.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Projet universitaire - Détection des maladies des plantes (CNN &amp;
+        MobileNetV2)
       </p>
+    </footer>
 
-      <form
-        action="/"
-        method="POST"
-        enctype="multipart/form-data"
-        class="upload-form"
-      >
-        <label for="file-upload" class="custom-file-upload">
-          📸 Choisir une image de feuille
-        </label>
-        <input
-          id="file-upload"
-          type="file"
-          name="file"
-          accept="image/*"
-          required
-        />
+    <script>
+      const dropArea = document.getElementById("dropArea");
+      const fileInput = document.getElementById("fileInput");
+      const fileMsg = document.getElementById("fileMsg");
+      const defaultMsg = fileMsg.textContent;
 
-        <button type="submit" class="btn">Analyser la feuille</button>
-      </form>
-    </div>
+      function showFileName(file) {
+        fileMsg.textContent = file ? file.name : defaultMsg;
+      }
+
+      // Sélection classique via le bouton / clic
+      fileInput.addEventListener("change", (e) => {
+        showFileName(e.target.files[0]);
+      });
+
+      // Vrai glisser-déposer : feedback visuel + dépôt du fichier
+      ["dragenter", "dragover"].forEach((eventName) => {
+        dropArea.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropArea.classList.add("is-dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach((eventName) => {
+        dropArea.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropArea.classList.remove("is-dragover");
+        });
+      });
+
+      dropArea.addEventListener("drop", (e) => {
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          fileInput.files = files; // transfère le(s) fichier(s) déposé(s) à l'input réel
+          showFileName(files[0]);
+        }
+      });
+    </script>
   </body>
 </html>
