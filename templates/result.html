@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Résultat de l'analyse</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Résultat de l'Analyse</h1>
+
+      <div class="result-card">
+        <img src="{{ image_url }}" alt="Feuille analysée" />
+
+        <div class="result-info">
+          <h2>Diagnostic :</h2>
+          <p class="diagnosis">{{ prediction }}</p>
+
+          <h3>Confiance du modèle :</h3>
+          {% if confidence > 70 %}
+          <p class="confidence high">✅ {{ confidence }} %</p>
+          {% else %}
+          <p class="confidence low">⚠️ {{ confidence }} % (Le modèle hésite)</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <a href="/" class="btn back-btn">← Analyser une autre image</a>
+    </div>
+  </body>
+</html>

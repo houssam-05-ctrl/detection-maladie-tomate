@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Détection Maladies - Tomate</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌿 Détection des Maladies de la Tomate</h1>
+      <p class="subtitle">
+        Propulsé par l'Intelligence Artificielle (MobileNetV2)
+      </p>
+
+      <form
+        action="/"
+        method="POST"
+        enctype="multipart/form-data"
+        class="upload-form"
+      >
+        <label for="file-upload" class="custom-file-upload">
+          📸 Choisir une image de feuille
+        </label>
+        <input
+          id="file-upload"
+          type="file"
+          name="file"
+          accept="image/*"
+          required
+        />
+
+        <button type="submit" class="btn">Analyser la feuille</button>
+      </form>
+    </div>
+  </body>
+</html>
